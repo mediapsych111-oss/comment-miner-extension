@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Comment Miner",
+  "version": "0.1.0",
+  "description": "Analyzes YouTube comments for audience pain points, language, and content angles",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.googleapis.com/*",
+    "https://api.anthropic.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/watch*"],
+      "js": ["config.js", "content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
